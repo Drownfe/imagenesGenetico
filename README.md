@@ -118,8 +118,3 @@ imagenesGenetico/
 - Puedes usar el cruce **por píxeles** solo al inicio si necesitas más diversidad, pero es más lento
 
 ---
-
-## 📜 Créditos
-
-Proyecto desarrollado con ❤️ por [Tu Nombre].  
-Ideal para prácticas académicas de **Inteligencia Artificial, Algoritmos Genéticos y Computación Evolutiva** 🧠  
