@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Algoritmo Genético de Imágenes</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <header>
+    <h1>🧬 Algoritmo Genético sobre Imágenes</h1>
+    <p>Evoluciona una imagen aleatoria hasta parecerse a tu imagen objetivo.</p>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>1) Parámetros</h2>
+      <form id="form-config">
+        <label>URL de imagen objetivo
+          <input type="url" name="image_url" value="https://wallpapers.com/images/hd/spiderman-background-oycfyb1ksermw921.jpg">
+        </label>
+
+        <div class="grid">
+          <label>Ancho (px)<input type="number" name="width" value="32"></label>
+          <label>Alto (px)<input type="number" name="height" value="32"></label>
+          <label>Población<input type="number" name="pop_size" value="60"></label>
+          <label>Generaciones<input type="number" name="generations" value="1000"></label>
+          <label>Tasa de mutación<input type="number" name="mutation_rate" step="0.01" value="0.05"></label>
+          <label>Élite (fracción)<input type="number" name="elite_frac" step="0.05" value="0.2"></label>
+          <label>Reportar cada<input type="number" name="report_every" value="10"></label>
+          <label>Ruido mutación (σ)<input type="number" name="noise_sigma" value="30"></label>
+          <label>Tipo de cruce
+            <select name="crossover_mode">
+              <option value="bloques" selected>Por bloques</option>
+              <option value="pixel">Pixel a pixel</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="actions">
+          <button id="btn-start" type="submit">▶ Empezar</button>
+          <button id="btn-stop" type="button">⏹ Detener</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>2) Progreso</h2>
+      <div class="status">
+        <div class="status-row"><span>Estado:</span><strong id="status-message">idle</strong></div>
+        <div class="status-row"><span>Generación:</span><strong id="status-generation">0</strong></div>
+        <div class="status-row"><span>Fitness (MAE):</span><strong id="status-fitness">—</strong></div>
+        <div class="bar"><div id="bar-fill" style="width:0%"></div></div>
+      </div>
+      <div class="preview">
+        <figure>
+          <img id="best-img" src="/best_image" alt="Mejor individuo">
+          <figcaption>Mejor imagen encontrada</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='main.js') }}"></script>
+</body>
+</html>
